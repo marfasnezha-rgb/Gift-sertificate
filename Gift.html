@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift for You</title>
+    <!-- Подключение шрифтов для премиального вида -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <!-- Библиотека для сохранения в изображение -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --accent-color: #ffffff;
+            --cert-bg: #f5f5f5;
+            --cert-text: #2c2c2c;
+            --transition-speed: 1.2s;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden; /* Предотвращаем скролл во время анимаций */
+        }
+
+        section {
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-speed) ease, visibility var(--transition-speed);
+        }
+
+        section.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Типографика */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+        }
+
+        p {
+            font-weight: 300;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Кнопки */
+        .btn {
+            background: none;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 15px 40px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        /* Стили Сертификата */
+        #certificate-container {
+            width: 100%;
+            max-width: 700px;
+            aspect-ratio: 1.6 / 1;
+            background: var(--cert-bg);
+            color: var(--cert-text);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid #e0e0e0;
+        }
+
+        .cert-header {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            opacity: 0.6;
+        }
+
+        .cert-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin: 10px 0;
+        }
+
+        .cert-recipient {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            margin: 10px 0;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            min-width: 200px;
+        }
+
+        .cert-details {
+            font-size: 0.8rem;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .cert-footer {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        .cert-instagram {
+            font-weight: 600;
+        }
+
+        /* Анимация подарка */
+        .gift-box {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Контрольные элементы (скрыты) */
+        .controls {
+            position: fixed;
+            bottom: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .btn-small {
+            font-size: 0.6rem;
+            padding: 8px 15px;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: rgba(255,255,255,0.6);
+            background: none;
+            cursor: pointer;
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            #certificate-container {
+                aspect-ratio: auto;
+                padding: 30px 20px;
+            }
+            .cert-title { font-size: 1.4rem; }
+            .cert-recipient { font-size: 1.2rem; }
+            .cert-details { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ЭКРАН 1 -->
+    <section id="screen1" class="active">
+        <h1>У меня для тебя кое-что особенное</h1>
+        <p>Небольшой подарок, который останется на фотографиях</p>
+        <button class="btn" onclick="nextScreen(2)">Открыть подарок</button>
+    </section>
+
+    <!-- ЭКРАН 2 -->
+    <section id="screen2">
+        <div class="gift-box">✦</div>
+        <h1>Этот подарок подготовлен специально для тебя</h1>
+        <p>Приготовься увидеть результат</p>
+        <button class="btn" onclick="nextScreen(3)">Посмотреть, что внутри</button>
+    </section>
+
+    <!-- ЭКРАН 3 -->
+    <section id="screen3">
+        <!-- Контейнер сертификата -->
+        <div id="certificate-container">
+            <div class="cert-header">Gift Certificate</div>
+            
+            <div>
+                <div class="cert-title">ПОДАРОЧНЫЙ СЕРТИФИКАТ</div>
+                <div class="cert-details">На профессиональную фотосессию</div>
+                <div class="cert-recipient" id="display-name">Имя получателя</div>
+            </div>
+
+            <div class="cert-details">
+                Этот сертификат даёт право на одну фотосессию.<br>
+                Срок действия: 6 месяцев с момента получения.<br>
+                <br>
+                <em>«Время сохранить лучшие моменты»</em>
+            </div>
+
+            <div class="cert-footer">
+                Instagram: <span class="cert-instagram" id="display-insta">@sergeeva.photographer</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn-small" onclick="downloadCert()">Скачать картинку</button>
+            <button class="btn-small" onclick="shareSite()">Поделиться ссылкой</button>
+            <button class="btn-small" onclick="location.reload()">Сначала</button>
+        </div>
+    </section>
+
+    <script>
+        // --- НАСТРОЙКИ (Редактируйте здесь) ---
+        const config = {
+    recipientName: "Максима",
+    senderName: "Мария",
+    instagram: "@sergeeva.photographer"
+};
+
+        // Применяем настройки
+        document.getElementById('display-name').innerText = config.recipientName;
+        document.getElementById('display-insta').innerText = config.instagram;
+
+        // --- ЛОГИКА ПЕРЕКЛЮЧЕНИЯ ЭКРАНОВ ---
+        function nextScreen(screenNumber) {
+            // Скрываем все секции
+            document.querySelectorAll('section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            
+            // Показываем нужную
+            const target = document.getElementById('screen' + screenNumber);
+            target.classList.add('active');
+
+            // Если это последний экран, разрешаем скролл (если нужно)
+            if(screenNumber === 3) {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // --- ФУНКЦИЯ СКАЧИВАНИЯ ---
+        function downloadCert() {
+            const cert = document.getElementById('certificate-container');
+            html2canvas(cert, {
+                backgroundColor: "#f5f5f5", // Цвет фона сертификата
+                scale: 3 // Высокое качество
+            }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = `Gift_Certificate_${config.recipientName}.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        }
+
+        // --- ФУНКЦИЯ ПОДЕЛИТЬСЯ ---
+        function shareSite() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Подарок для тебя',
+                    text: 'У меня для тебя кое-что особенное...',
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                alert("Ссылка скопирована в буфер обмена (в браузере без поддержки Share API)");
+                navigator.clipboard.writeText(window.location.href);
+            }
+        }
+    </script>
+</body>
+</html>
